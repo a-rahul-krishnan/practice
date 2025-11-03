@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>📦 Order Management</h2>
+
+  <!-- FORM -->
+  <div class="form-section">
+    <input type="text" placeholder="Customer Name" [(ngModel)]="newOrder.customerName" />
+    <input type="number" placeholder="Total Amount" [(ngModel)]="newOrder.total" />
+    <input type="date" [(ngModel)]="newOrder.orderDate" />
+
+    @if (!editMode) {
+      <button (click)="addOrder()">Add</button>
+    } @else {
+      <button (click)="updateOrder()">Update</button>
+      <button (click)="cancelEdit()">Cancel</button>
+    }
+  </div>
+
+  <hr />
+
+  <!-- TABLE -->
+  <table class="table">
+    <thead>
+      <tr>
+        <th>OrderId</th>
+        <th>Customer</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (order of orders; track order.orderId) {
+        <tr>
+          <td>{{ order.orderId }}</td>
+          <td>{{ order.customerName }}</td>
+          <td>{{ order.orderDate | date }}</td>
+          <td>{{ order.total | currency:'INR' }}</td>
+          <td>
+            <button (click)="editOrder(order)">Edit</button>
+            <button (click)="deleteOrder(order.orderId)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

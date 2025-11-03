@@ -1,0 +1,6 @@
+@order_backend_HostAddress = http://localhost:5187
+
+GET {{order_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
